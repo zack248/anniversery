@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Gift</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="night"></div>
+    <div class="gift-container">
+        <div class="gift-box-3d">🎁</div>
+        <div class="press-text">Surprise! Press the box</div>
+    </div>
+    <script>
+        // Continuously fall teddies, about 30 at a time in waves
+        function createTeddyWave() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const teddy = document.createElement('div');
+                    teddy.className = 'teddy';
+                    teddy.textContent = '🧸';
+                    teddy.style.left = Math.random() * 100 + '%';
+                    teddy.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.querySelector('.gift-container').appendChild(teddy);
+
+                    // Remove after animation
+                    setTimeout(() => {
+                        teddy.remove();
+                    }, 4000);
+                }, i * 50); // Stagger by 50ms for 30 teddies
+            }
+        }
+
+        // Start first wave
+        createTeddyWave();
+
+        // Repeat every 3 seconds
+        setInterval(createTeddyWave, 3000);
+
+        // Box click
+        document.querySelector('.gift-box-3d').addEventListener('click', () => {
+            window.location.href = 'final.html';
+        });
+    </script>
+    <audio loop autoplay>
+        <source src="assets/music/anniversary-main.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</body>
+</html></content>
+<parameter name="filePath">e:\anniversarywebsite\gift.html
